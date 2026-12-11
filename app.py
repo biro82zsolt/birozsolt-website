@@ -1,4 +1,5 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, send_from_directory
+import os
 
 app = Flask(__name__, template_folder='.')
 
@@ -142,6 +143,27 @@ def vegzettsegek():
 @app.route("/qualifications")
 def qualifications():
     return render_template("qualifications/index.html")
+
+
+TOOLS_DIR = os.path.join(app.root_path, "tools")
+
+
+@app.route("/tools")
+@app.route("/tools/")
+def tools():
+    return send_from_directory(TOOLS_DIR, "index.html")
+
+
+@app.route("/tools/<path:module>/")
+def tools_module(module):
+    return send_from_directory(
+        TOOLS_DIR,
+        f"{module}/index.html"
+    )
+
+@app.route("/tools/<path:filename>")
+def tools_files(filename):
+    return send_from_directory(TOOLS_DIR, filename)
 
 # --- Run ---
 if __name__ == "__main__":

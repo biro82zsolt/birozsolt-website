@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sport Psychology Tools – digitális eszközök sportolóknak és edzőknek a mentális felkészülés, fókusz és teljesítmény támogatására.">
+<meta name="theme-color" content="#0d1422">
+<title>Sport Psychology Tools | Bíró Zsolt</title>
+<style>
+:root{
+  --bg:#0d1422;--surface:#151f30;--surface2:#1b2940;--line:#2b3a52;
+  --text:#edf3ff;--muted:#a2b0c7;--green:#68ddb0;--blue:#8da5ff;
+  --gold:#f0c879;--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -18%,#263955 0%,var(--bg) 57%);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:78px;border-bottom:1px solid #ffffff12;background:#0d1422b8;backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.035em}
+.mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(140deg,var(--green),#4c9fca);display:grid;place-items:center;color:#0b1c20;font-size:1.05rem;font-weight:950}
+.brand small{display:block;color:var(--muted);font-size:.68rem;letter-spacing:.15em;font-weight:650}
+.nav-links{display:flex;align-items:center;gap:22px;color:#c0cce0;font-size:.88rem}
+.nav-links a:hover{color:var(--green)}
+.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border-radius:11px;background:var(--green);color:#10251f;font-weight:750;font-size:.88rem;border:1px solid var(--green);transition:transform .15s,filter .15s}
+.nav-cta:hover,.button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hero{padding:86px 0 64px;display:grid;grid-template-columns:1.12fr .88fr;gap:50px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:#a8efd5;background:#183c37;border:1px solid #2c6558;padding:6px 11px;border-radius:30px;font-size:.74rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(2.5rem,5.3vw,4.7rem);line-height:1.04;letter-spacing:-.055em;margin:20px 0}
+h1 span{color:var(--green)}
+.hero-copy{font-size:1.08rem;color:#bac7db;max-width:590px}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}
+.button.secondary{background:#1b2940;border-color:#40516c;color:var(--text)}
+.hero-note{font-size:.78rem;color:#8494ae;margin-top:18px}
+.visual{min-height:330px;position:relative;display:grid;place-items:center}
+.orbit{width:min(100%,390px);aspect-ratio:1;border:1px solid #46607880;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#24453f55 0%,#1a2a3d33 45%,transparent 70%)}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #46607855;border-radius:50%}
+.orbit:before{inset:13%}.orbit:after{inset:27%}
+.core{width:132px;height:132px;border-radius:34px;background:linear-gradient(145deg,#8af0c6,#3d9b91);display:grid;place-items:center;color:#0e2825;font-size:2.4rem;font-weight:950;box-shadow:0 0 70px #68ddb044;z-index:1}
+.float{position:absolute;z-index:2;padding:11px 14px;border:1px solid #40516b;background:#18263aee;border-radius:13px;box-shadow:0 12px 30px #0004;font-size:.82rem;font-weight:700}
+.float small{display:block;color:var(--muted);font-size:.68rem;font-weight:500}
+.f1{top:12%;left:0}.f2{right:-2%;top:30%}.f3{bottom:12%;left:8%}.f4{right:4%;bottom:8%}
+.section{padding:48px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--green);font-weight:800}
+h2{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.15;letter-spacing:-.03em;margin:7px 0}
+.section-head p{margin:0;color:var(--muted);max-width:430px;font-size:.9rem}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tool-card{background:linear-gradient(145deg,#19263a,#141e2e);border:1px solid var(--line);border-radius:var(--radius);padding:21px;min-height:220px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:border-color .18s,transform .18s}
+.tool-card.available{border-color:#3c7767}
+.tool-card.available:hover{transform:translateY(-4px);border-color:var(--green)}
+.tool-icon{width:43px;height:43px;border-radius:13px;background:#24453e;color:var(--green);display:grid;place-items:center;font-size:1.3rem;margin-bottom:17px}
+.tool-card h3{margin:0 0 7px;font-size:1.12rem;letter-spacing:.02em}
+.tool-card p{margin:0;color:var(--muted);font-size:.87rem;line-height:1.5}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:20px}
+.status{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#9eabc1}
+.status.live{color:#8ce7c1}
+.arrow{color:var(--green);font-size:1.1rem}
+.tool-card.coming{opacity:.78}
+.tool-card.coming .tool-icon{background:#28344a;color:#a8b7d1}
+.audience{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+.audience-card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#172337}
+.audience-card h3{margin:0 0 7px}
+.audience-card p{margin:0;color:var(--muted);font-size:.88rem}
+.audience-card .symbol{font-size:1.35rem;margin-bottom:12px;color:var(--blue)}
+.about{display:grid;grid-template-columns:.75fr 1.25fr;gap:28px;align-items:center;background:linear-gradient(120deg,#1b3040,#172338);border:1px solid #354d62;border-radius:22px;padding:28px}
+.about-mark{width:100%;aspect-ratio:1.3;border-radius:15px;background:linear-gradient(140deg,#315b57,#263a58);display:grid;place-items:center;font-size:clamp(2rem,6vw,4rem);font-weight:900;color:#b8f5dc;letter-spacing:-.08em}
+.about p{color:#bfccdf;margin:8px 0 0;font-size:.92rem}
+footer{border-top:1px solid #ffffff15;margin-top:65px;padding:25px 0 32px;color:#8998b1;font-size:.78rem}
+.footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--green)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:20px;padding-top:65px}.visual{min-height:300px}.tools-grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.about-mark{aspect-ratio:3.5}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}header{height:68px}.nav-links{display:none}.hero{padding:53px 0 38px}h1{font-size:2.75rem}.visual{min-height:270px}.orbit{width:270px}.core{width:100px;height:100px;border-radius:27px}.float{font-size:.72rem;padding:8px 10px}.f1{left:-4%}.f2{right:-4%}.tools-grid,.audience{grid-template-columns:1fr}.tool-card{min-height:190px}.section{padding:34px 0}.section-head{display:block}.section-head p{margin-top:9px}.about{padding:20px}.about-mark{aspect-ratio:4}}
+</style>
+<style id="language-switcher-style">
+#language-switcher{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;gap:4px;padding:5px;background:#101a2acc;border:1px solid #53627a;border-radius:999px;backdrop-filter:blur(12px);box-shadow:0 8px 26px #0005}
+#language-switcher button{border:0;border-radius:999px;padding:7px 12px;background:transparent;color:#c7d2e4;font:700 12px system-ui;cursor:pointer}
+#language-switcher button.active{background:#8be0c1;color:#102019}
+@media print{#language-switcher{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Sport Psychology Tools főoldal">
+      <span class="mark">SP</span>
+      <span>SPORT PSYCHOLOGY TOOLS<small>BÍRÓ ZSOLT</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Fő navigáció">
+      <a href="#eszkozok">Eszközök</a>
+      <a href="#kinek">Kinek szól?</a>
+      <a href="#rolam">A szakmai háttér</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <div class="kicker"><span class="dot"></span> Digitális sportpszichológiai eszköztár</div>
+    <h1>A mentális felkészülés<br><span>a teljesítmény része.</span></h1>
+    <p class="hero-copy">Gyakorlati digitális eszközök sportolóknak és edzőknek. A fókusz, a tudatos felkészülés és a mentális készségek fejlesztésének támogatására.</p>
+    <div class="hero-actions">
+      <a class="button" href="#eszkozok">Eszközök felfedezése ↓</a>
+    </div>
+    <div class="hero-note">6 elérhető eszköz · Önállóan használható alkalmazások · Szakmai szemlélet</div>
+  </div>
+  <div class="visual" aria-hidden="true">
+    <div class="orbit">
+      <div class="core">SP</div>
+      <div class="float f1">FOCUS<small>Prioritás és figyelem</small></div>
+      <div class="float f2">PERFORMANCE<small>Mentális felkészülés</small></div>
+      <div class="float f3">RECOVERY<small>Regeneráció</small></div>
+      <div class="float f4">COACH<small>Edzői eszközök</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="eszkozok">
+  <div class="section-head">
+    <div><div class="eyebrow">Digitális eszköztár</div><h2>Válaszd ki, amire most szükséged van.</h2></div>
+    <p>Hat önálló, azonnal használható eszköz sportolóknak és edzőknek. Válaszd ki azt, amelyik most a leginkább támogatja a munkádat.</p>
+  </div>
+  <div class="tools-grid">
+    <a class="tool-card available" href="/tools/focus/">
+      <div class="tool-icon">◎</div><h3>FOCUS</h3>
+      <p>Feladatok priorizálása, napi fókusz, emlékeztetők és tudatos határhúzás.</p>
+      <div class="card-bottom"><span class="status live">● Elérhető</span><span class="arrow">↗</span></div>
+    </a>
+    <a class="tool-card available" href="/tools/mental-reset/">
+      <div class="tool-icon">◉</div><h3>MENTAL RESET</h3>
+      <p>Kétperces vezetett gyakorlat a figyelem visszaterelésére és a mentális újraindításhoz.</p>
+      <div class="card-bottom"><span class="status live">● Elérhető</span><span class="arrow">↗</span></div>
+    </a>
+    <a class="tool-card available" href="/tools/performance/">
+      <div class="tool-icon">↗</div><h3>PERFORMANCE PREP</h3>
+      <p>Verseny előtti felkészülés, verseny közbeni visszazökkenés és utólagos reflexió.</p>
+      <div class="card-bottom"><span class="status live">● Elérhető</span><span class="arrow">↗</span></div>
+    </a>
+    <a class="tool-card available" href="/tools/recovery/">
+      <div class="tool-icon">✳</div><h3>RECOVERY</h3>
+      <p>Energia, frissesség, hangulat, koncentráció és alvás önellenőrzése; személyes regenerációs ötletek.</p>
+      <div class="card-bottom"><span class="status live">● Elérhető</span><span class="arrow">↗</span></div>
+    </a>
+    <a class="tool-card available" href="/tools/self-assessment/">
+      <div class="tool-icon">▤</div><h3>SELF-ASSESSMENT</h3>
+      <p>Önreflexió a motivációról, önbizalomról, koncentrációról és mentális készenlétről.</p>
+      <div class="card-bottom"><span class="status live">● Elérhető</span><span class="arrow">↗</span></div>
+    </a>
+    <a class="tool-card available" href="/tools/coach/">
+      <div class="tool-icon">♧</div><h3>COACH TOOLS</h3>
+      <p>Edzésfókusz-tervező, fejlesztő visszajelzés és felkészülés nehéz beszélgetésekre.</p>
+      <div class="card-bottom"><span class="status live">● Elérhető</span><span class="arrow">↗</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="wrap section" id="kinek">
+  <div class="section-head">
+    <div><div class="eyebrow">Két nézőpont, közös cél</div><h2>Sportolóknak és edzőknek.</h2></div>
+  </div>
+  <div class="audience">
+    <div class="audience-card"><div class="symbol">◈</div><h3>Sportolóknak</h3><p>Eszközök a tudatosabb felkészüléshez, a figyelem irányításához, a célok követéséhez és a mindennapi kihívások kezeléséhez.</p></div>
+    <div class="audience-card"><div class="symbol">⌘</div><h3>Edzőknek</h3><p>Gyakorlati támogatás a kommunikációhoz, a sportolók mentális készségeinek fejlesztéséhez és a teljesítménykörnyezet alakításához.</p></div>
+  </div>
+</section>
+
+<section class="wrap section" id="rolam">
+  <div class="about">
+    <div class="about-mark">BÍRÓ<br>ZSOLT</div>
+    <div><div class="eyebrow">Szakmai háttér</div><h2>Sportpszichológia a gyakorlatban.</h2>
+      <p>Az eszköztár célja, hogy a sportpszichológiai szemlélet a mindennapi sportolói és edzői munkában is használható, gyakorlati formát kapjon. A digitális eszközök a tudatos munkát támogatják, nem helyettesítik a személyes szakmai segítséget.</p>
+      <div class="hero-actions"><a class="button secondary" href="https://zsoltbiro.hu/">zsoltbiro.hu ↗</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© <span id="year"></span> Bíró Zsolt · Sport Psychology Tools</span>
+    <span><a href="https://zsoltbiro.hu/">zsoltbiro.hu</a> · Sportolóknak és edzőknek</span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script id="bilingual-language-switcher">
+(function(){
+ const translations={"Eszközök": "Tools", "Kinek szól?": "Who it's for", "A szakmai háttér": "About", "FOCUS megnyitása": "Open FOCUS", "Digitális sportpszichológiai eszköztár": "Digital Sport Psychology Toolkit", "A mentális felkészülés": "Mental preparation", "a teljesítmény része.": "is part of performance.", "Gyakorlati digitális eszközök sportolóknak és edzőknek. A fókusz, a tudatos felkészülés és a mentális készségek fejlesztésének támogatására.": "Practical digital tools for athletes and coaches, supporting focus, purposeful preparation and the development of mental skills.", "Eszközök felfedezése": "Explore the tools", "FOCUS kipróbálása": "Try FOCUS", "6 elérhető eszköz · Önállóan használható alkalmazások · Szakmai szemlélet": "6 available tools · Standalone applications · Professional approach", "Prioritás és figyelem": "Priorities and focus", "Mentális felkészülés": "Mental preparation", "Regeneráció": "Recovery", "Edzői eszközök": "Coaching tools", "Digitális eszköztár": "Digital toolkit", "Válaszd ki, amire most szükséged van.": "Choose what you need right now.", "Hat önálló, azonnal használható eszköz sportolóknak és edzőknek. Válaszd ki azt, amelyik most a leginkább támogatja a munkádat.": "Six standalone tools for athletes and coaches. Choose the one that best supports your work right now.", "Feladatok priorizálása, napi fókusz, emlékeztetők és tudatos határhúzás.": "Prioritise tasks, set your daily focus, use reminders and practise setting boundaries.", "● Elérhető": "● Available", "Kétperces vezetett gyakorlat a figyelem visszaterelésére és a mentális újraindításhoz.": "A two-minute guided exercise to refocus and reset mentally.", "Verseny előtti felkészülés, verseny közbeni visszazökkenés és utólagos reflexió.": "Pre-competition preparation, in-event refocusing and post-event reflection.", "Energia, frissesség, hangulat, koncentráció és alvás önellenőrzése; személyes regenerációs ötletek.": "A check-in on energy, freshness, mood, concentration and sleep, with personal recovery ideas.", "Önreflexió a motivációról, önbizalomról, koncentrációról és mentális készenlétről.": "Self-reflection on motivation, confidence, concentration and mental readiness.", "Edzésfókusz-tervező, fejlesztő visszajelzés és felkészülés nehéz beszélgetésekre.": "A session focus planner, constructive feedback and preparation for difficult conversations.", "Két nézőpont, közös cél": "Two perspectives, one shared goal", "Sportolóknak és edzőknek.": "For athletes and coaches.", "Sportolóknak": "For athletes", "Eszközök a tudatosabb felkészüléshez, a figyelem irányításához, a célok követéséhez és a mindennapi kihívások kezeléséhez.": "Tools for purposeful preparation, directing attention, tracking goals and managing everyday challenges.", "Edzőknek": "For coaches", "Gyakorlati támogatás a kommunikációhoz, a sportolók mentális készségeinek fejlesztéséhez és a teljesítménykörnyezet alakításához.": "Practical support for communication, developing athletes’ mental skills and shaping the performance environment.", "Szakmai háttér": "Professional background", "Sportpszichológia a gyakorlatban.": "Sport psychology in practice.", "Az eszköztár célja, hogy a sportpszichológiai szemlélet a mindennapi sportolói és edzői munkában is használható, gyakorlati formát kapjon. A digitális eszközök a tudatos munkát támogatják, nem helyettesítik a személyes szakmai segítséget.": "This toolkit makes sport psychology practical and applicable in everyday work with athletes and coaches. Digital tools support purposeful practice; they do not replace individual professional support.", "· Sportolóknak és edzőknek": "· For athletes and coaches", "← Eszköztár": "← Toolkit", "← Összes eszköz": "← All tools", "SPORT PSYCHOLOGY TOOLS": "SPORT PSYCHOLOGY TOOLS", "BÍRÓ ZSOLT": "ZSOLT BÍRÓ", "Sportolói fókusztervező": "Athlete Focus Planner", "Mai fókusz": "Today's focus", "Válaszd ki a mai legfontosabb feladatodat.": "Choose your most important task for today.", "A cél nem az, hogy mindent elvégezz. Hanem hogy a számodra fontos dolgok kapjanak helyet.": "The goal is not to do everything. It is to make room for what matters to you.", "Mai fókusz beállítása": "Set today's focus", "Törlés": "Clear", "Mai áttekintés": "Today's overview", "Nyitott feladat": "Open tasks", "Mai esemény": "Today's events", "Elvégzett": "Completed", "Emlékeztetők: a böngészőben, amíg az alkalmazás nyitva van.": "Reminders work in this browser while the app is open.", "Feladatok": "Tasks", "Először a fontos": "Important things first", "P1 · Fontos": "P1 · High priority", "P2 · Közepes": "P2 · Medium priority", "P3 · Ráér": "P3 · Can wait", "Sport / edzés": "Sport / training", "Tanulás / munka": "Study / work", "Magánélet": "Personal", "Emlékeztető nélkül": "No reminder", "5 perccel előtte": "5 minutes before", "15 perccel előtte": "15 minutes before", "30 perccel előtte": "30 minutes before", "1 órával előtte": "1 hour before", "＋ Feladat hozzáadása": "＋ Add task", "Mind": "All", "Nyitott": "Open", "Fontos (P1)": "High priority (P1)", "P1: valóban fontos, a céljaidhoz kapcsolódik. P2: fontos, de tervezhető. P3: ráér, delegálható vagy akár el is hagyható.": "P1: genuinely important and connected to your goals. P2: important, but can be scheduled. P3: can wait, be delegated or dropped.", "Megbeszélések és események": "Meetings and events", "＋ Esemény mentése": "＋ Save event", "A rendszer a megadott időpont előtt jelez, ha az oldal nyitva van és az értesítések engedélyezettek.": "The app will notify you before the scheduled time if the page is open and notifications are enabled.", "Határhúzás gyakorló": "Boundary-setting practice", "Mielőtt igent mondasz…": "Before you say yes…", "Egy kérés nem automatikusan a te feladatod. Állj meg egy pillanatra, és nézd meg, hogyan illeszkedik a céljaidhoz.": "A request is not automatically your responsibility. Pause and consider how it fits with your goals.", "Mi lehet az ára számodra?": "What might it cost you?", "Az edzés vagy regeneráció rovására menne": "It would take time away from training or recovery", "Egy fontos feladattól venné el az időt": "It would take time away from an important task", "Túlterhelne vagy feszültséget okozna": "It would overload you or create stress", "Belefér, nem jár jelentős áldozattal": "It fits without a significant trade-off", "Miért mondanál igent?": "Why would you say yes?", "Mert valóban fontos nekem": "Because it genuinely matters to me", "Mert nem szeretnék csalódást okozni": "Because I don't want to disappoint anyone", "Mert kellemetlen nemet mondani": "Because saying no feels uncomfortable", "Mert úgy érzem, kötelességem": "Because I feel obliged", "Mert átgondolás nélkül rávágnám, hogy igen": "Because I would say yes without thinking", "Segíts átgondolni": "Help me think it through", "Az adatok ezen az eszközön, ebben a böngészőben tárolódnak. Nem kerülnek szerverre.": "Your data is stored locally in this browser. It is not sent to a server.", "MENTAL SKILLS · 01": "MENTAL SKILLS · 01", "Egy rövid megálló, amikor szétesik a figyelmed, túl sok minden jár a fejedben, vagy nehéz visszatérni a következő feladathoz. Nem kell mindent megoldanod – elég kiválasztani a következő lépést.": "A short pause for moments when your attention drifts, your mind feels overloaded or it is hard to return to the next task. You don't have to solve everything—just choose the next step.", "A reset négy lépése": "The four steps of a reset", "Haladj végig a folyamaton a saját tempódban. A gyakorlat nem vizsga, nincs jó vagy rossz teljesítmény.": "Move through the process at your own pace. This is not a test; there is no right or wrong performance.", "Állj meg": "Pause", "Vedd észre, hogy elkalandoztál vagy túlterheltnek érzed magad. Ne minősítsd magad emiatt.": "Notice that your mind has wandered or that you feel overloaded. Don't judge yourself for it.", "Rendezd a figyelmed": "Regain your focus", "Helyezkedj el kényelmesen. Figyeld meg a légzésed természetes ritmusát, anélkül hogy erőltetnéd.": "Get comfortable. Notice the natural rhythm of your breathing without forcing it.", "Válaszd ki, mi számít most": "Choose what matters now", "Mi az az egy dolog, amire a következő néhány percben érdemes figyelned?": "What is the one thing worth focusing on for the next few minutes?", "Térj vissza": "Return to the task", "Fogalmazz meg egy konkrét, végrehajtható következő lépést, és kezdd el.": "Identify one concrete, actionable next step and begin.", "Mi vonta el most a figyelmed?": "What distracted you just now?", "Mi lesz a következő konkrét lépésed?": "What is your next concrete step?", "A beírt válaszokat a gyakorlat nem továbbítja sehova, és nem menti el automatikusan.": "Your answers are not transmitted or saved automatically.", "Vezetett gyakorlat": "Guided exercise", "Készen állsz?": "Are you ready?", "2 perces reset": "2-minute reset", "Adj magadnak két percet.": "Give yourself two minutes.", "Helyezkedj el kényelmesen. Ha készen állsz, indítsd el a gyakorlatot.": "Get comfortable. Start the exercise when you're ready.", "Indítás": "Start", "Szünet": "Pause", "Újrakezdés": "Start again", "Most válaszd ki a következő lépést.": "Now choose your next step.", "Nem kell tökéletesen koncentrálnod. Térj vissza ahhoz, amit most fontosnak választottál.": "You don't need perfect concentration. Return to what you chose as important right now.", "MENTAL SKILLS · 02": "MENTAL SKILLS · 02", "Alakíts ki saját, megismételhető verseny előtti rutint. A cél nem az, hogy mindenáron nyugodt legyél, hanem hogy felismerd, mire van szükséged, és a figyelmedet a befolyásolható dolgokra irányítsd.": "Build your own repeatable pre-competition routine. The goal is not to force yourself to feel calm, but to recognise what you need and direct your attention to what you can control.", "Verseny előtti felkészülés": "Pre-competition preparation", "Válaszd ki a helyzetet, és gondold végig a saját rutinodat. A válaszaid ebben a böngészőlapban maradnak, nem mentődnek el automatikusan.": "Choose a situation and think through your own routine. Your answers stay in this browser tab and are not saved automatically.", "Rajt előtt": "Before the start", "Verseny közben": "During competition", "Cél után": "After the finish", "Mi a mai feladatod? (folyamatcél)": "What is your task today? (process goal)", "Mire van közvetlen ráhatásod?": "What is directly within your control?", "Mi az a gondolat vagy érzés, ami most leginkább foglalkoztat?": "What thought or feeling is on your mind most right now?", "Hogyan szeretnél hozzáállni ehhez?": "How would you like to approach this?", "Kíváncsian és nyitottan": "With curiosity and openness", "Bátran, a kihívást vállalva": "Bravely, embracing the challenge", "Türelmesen, a saját ritmusomban": "Patiently, at my own pace", "A következő feladatra figyelve": "Focusing on the next task", "Összeállítom a rajt előtti fókuszomat": "Build my pre-start focus plan", "Mi történt, ami kizökkentett?": "What happened that disrupted your focus?", "Mi segítene visszatérni a feladathoz?": "What would help you return to the task?", "Válassz egy kapaszkodót": "Choose an anchor", "Vissza a légzéshez és a testérzetekhez": "Return to your breathing and body sensations", "A következő technikai feladatra figyelek": "Focus on the next technical task", "A saját tempómat és ritmusomat keresem": "Find my own pace and rhythm", "Rövid, bátorító kulcsszót használok": "Use a short, encouraging cue word", "Kommunikálok az edzőmmel / csapattársammal": "Communicate with my coach / teammate", "Mi legyen a rövid kulcsszavad?": "What will your short cue word be?", "Saját visszatérési terv": "My refocusing plan", "Mi működött jól?": "What worked well?", "Mit tanultál a mai teljesítményedből?": "What did you learn from today's performance?", "Mi az az egy dolog, amit legközelebb kipróbálsz?": "What is one thing you'll try next time?", "Önreflexió összegzése": "Reflection summary", "Saját versenyrutin": "My competition routine", "Rövid rutin, stabil kapaszkodó.": "A short routine, a reliable anchor.", "A rutin akkor hasznos, ha egyszerű, személyes és ismételhető. Nem kell minden elemet használnod – válaszd ki azt, ami neked működik.": "A routine is useful when it is simple, personal and repeatable. You don't need every element—choose what works for you.", "1. Testi felkészülés": "1. Physical preparation", "Bemelegítés, felszerelés ellenőrzése, testérzetek megfigyelése.": "Warm-up, equipment check and awareness of body sensations.", "2. Figyelmi fókusz": "2. Attentional focus", "Egy-két folyamatcél megfogalmazása. Mi az, amit ma kontrollálni tudsz?": "Set one or two process goals. What can you control today?", "3. Mentális kulcsszó": "3. Mental cue", "Rövid, személyes szó vagy mondat, ami segít visszatérni a feladathoz.": "A short, personal word or phrase that helps you return to the task.", "4. Rajt előtti döntés": "4. Pre-start decision", "Elfogadod, hogy izgalom vagy bizonytalanság is jelen lehet. A következő feladatra irányítod a figyelmed.": "Accept that excitement or uncertainty may be present. Direct your attention to the next task.", "Emlékeztető": "Reminder", "A cél nem a tökéletes állapot elérése. A cél az, hogy a jelen lévő érzéseiddel együtt is képes legyél a következő hasznos cselekvésre.": "The goal is not to achieve a perfect state. It is to take the next useful action, even with the feelings that are present.", "MENTAL SKILLS · 03": "MENTAL SKILLS · 03", "A regeneráció nem a feladatok közötti üresjárat, hanem a felkészülés része. Állj meg, figyeld meg a terhelésedet, és tervezz egy reális következő lépést a feltöltődéshez.": "Recovery is not downtime between tasks; it is part of preparation. Pause, notice your load and plan a realistic next step towards recharging.", "Mai állapotfelmérés": "Today's check-in", "Jelöld, hogyan érzed magad most. Nincs jó vagy rossz válasz – az a cél, hogy észrevedd a saját jelzéseidet.": "Rate how you feel right now. There are no right or wrong answers—the aim is to notice your own signals.", "Milyen volt a mai terhelésed?": "How demanding was today?", "Válassz…": "Choose…", "Alacsony": "Low", "Közepes": "Moderate", "Magas": "High", "Nagyon magas": "Very high", "Mi foglalkoztat most leginkább?": "What's on your mind most right now?", "Mire lenne most leginkább szükséged?": "What do you need most right now?", "Válassz egy következő lépést…": "Choose a next step…", "Nyugodt, pihentető alvás": "Calm, restorative sleep", "Könnyű átmozgatás vagy séta": "Light movement or a walk", "Tudatos étkezés és folyadékpótlás": "Mindful nutrition and hydration", "Digitális szünet, kevesebb inger": "A digital break and fewer stimuli", "Beszélgetés valakivel": "A conversation with someone", "Edzés helyett pihenőnap": "A rest day instead of training", "Rövid, nyugodt egyedüllét": "A short period of quiet time alone", "Összegzem az állapotomat": "Review my current state", "Regenerációs terv": "Recovery plan", "Mi fér bele ma?": "What feels realistic today?", "Válassz egy-két apró, megvalósítható lépést. A túl ambiciózus regenerációs terv könnyen újabb elvárássá válhat.": "Choose one or two small, achievable steps. An overly ambitious recovery plan can become another demand.", "Lefekvés előtt időt hagyok a lecsendesedésre.": "I'll make time to wind down before bed.", "Figyelek az étkezésre és folyadékpótlásra.": "I'll pay attention to nutrition and hydration.", "Beiktatok egy rövid, könnyű sétát vagy átmozgatást.": "I'll take a short, easy walk or do some light mobility.", "Tartok egy kis szünetet a képernyőktől.": "I'll take a short break from screens.", "Jelzem az edzőmnek, hogyan érzem magam.": "I'll let my coach know how I'm feeling.", "Átgondolom, szükségem van-e pihenőre.": "I'll consider whether I need a rest day.", "Kiválasztott regenerációs lépés": "Selected recovery step", "Terv másolása": "Copy plan", "Egy fontos emlékeztető": "An important reminder", "A pihenés nem jutalom, amit csak akkor érdemelsz ki, ha mindent elvégeztél. A regeneráció a hosszú távú sportolói fejlődés része.": "Rest is not a reward you earn only after completing everything. Recovery is part of long-term athletic development.", "ÖNISMERET · REFLEXIÓ": "SELF-AWARENESS · REFLECTION", "Rövid mentális önellenőrzés sportolóknak. Nézd meg, hogyan éled meg most a motivációdat, önbizalmadat, koncentrációdat és mentális készenlétedet. Nincs jó vagy rossz válasz – a cél a tudatosítás.": "A brief mental check-in for athletes. Explore how you currently experience your motivation, confidence, concentration and mental readiness. There are no right or wrong answers—the goal is awareness.", "1. Hogyan vagy most?": "1. How are you right now?", "Jelöld, mennyire igazak rád az állítások az elmúlt néhány edzés vagy verseny alapján.": "Rate how true each statement has been for you over your last few training sessions or competitions.", "1 – egyáltalán nem": "1 – not at all", "5 – teljesen igaz": "5 – completely true", "2. Saját megfigyelések": "2. Your own observations", "A számok mellett a saját történeted a legfontosabb.": "Your own experience matters more than the numbers.", "Mi az, ami most mentálisan jól működik nálam?": "What is working well for me mentally right now?", "Mi jelent most nehézséget?": "What is challenging for me right now?", "Mi az az egy apró dolog, amin a következő héten dolgozni szeretnék?": "What is one small thing I want to work on next week?", "Értékelés megtekintése": "View results", "A TE PILLANATNYI MENTÁLIS TÉRKÉPED": "YOUR CURRENT MENTAL MAP", "Eredmények és visszajelzés": "Results and feedback", "A területi átlagok önreflexiós támpontok, nem minősítések.": "Domain averages are prompts for reflection, not judgements.", "Összefoglaló másolása": "Copy summary", "Nyomtatás / PDF": "Print / PDF", "EDZŐI GYAKORLAT · KOMMUNIKÁCIÓ": "COACHING PRACTICE · COMMUNICATION", "Rövid, gyakorlatias segédletek edzőknek. Támogatják a foglalkozások mentális fókuszának kijelölését, a sportolói visszajelzést és a nehezebb helyzetekre való felkészülést.": "Practical, concise tools for coaches. They support mental focus in sessions, feedback to athletes and preparation for challenging situations.", "Edzésfókusz": "Session focus", "Visszajelzés": "Feedback", "Nehéz beszélgetés": "Difficult conversation", "1. Edzés mentális fókusza": "1. Mental focus for a training session", "Tervezz meg egy rövid, tudatos mentális fókuszt a következő foglalkozásra.": "Plan a short, intentional mental focus for your next session.", "Sportoló / csoport megnevezése (opcionális)": "Athlete / group (optional)", "Mi az edzés elsődleges szakmai célja?": "What is the primary coaching objective for the session?", "Melyik mentális készség kapjon hangsúlyt?": "Which mental skill should be emphasised?", "Figyelem és fókusz": "Attention and focus", "Hibakezelés és újrakezdés": "Managing mistakes and resetting", "Kommunikáció és együttműködés": "Communication and teamwork", "Bátorság és kezdeményezés": "Courage and initiative", "Önbizalom és döntés": "Confidence and decision-making", "Érzelemszabályozás": "Emotional regulation", "Mi legyen az egyszerű kulcsmondat vagy jelzés?": "What simple cue word or phrase will you use?", "Miből látod majd, hogy megjelent a kívánt viselkedés?": "What will show you that the desired behaviour is happening?", "Edzésfókusz összeállítása": "Create session focus", "Mezők törlése": "Clear fields", "2. Fejlesztő visszajelzés": "2. Constructive feedback", "A konkrét viselkedésre építő visszajelzés segít, hogy a sportoló értse, mit érdemes megtartania vagy változtatnia.": "Feedback based on specific behaviour helps athletes understand what to keep doing and what to change.", "Milyen helyzetben történt?": "What was the situation?", "Mit láttál vagy hallottál konkrétan? (értékelés helyett megfigyelés)": "What exactly did you see or hear? (describe, don't judge)", "Mi volt ennek a hatása?": "What was the impact?", "Milyen kérdéssel vonod be a sportolót?": "What question will you ask to involve the athlete?", "Mi legyen a következő gyakorlati lépés?": "What is the next practical step?", "Visszajelzés megfogalmazása": "Build feedback", "3. Felkészülés egy nehéz beszélgetésre": "3. Preparing for a difficult conversation", "Segít tisztázni a célt, a tényeket és a következő lépést – anélkül, hogy a beszélgetés hibáztatásba fordulna.": "Clarify the goal, the facts and the next step without letting the conversation turn into blame.", "Mi a beszélgetés témája?": "What is the topic of the conversation?", "Mi a beszélgetés legfontosabb célja?": "What is the main goal of the conversation?", "Milyen konkrét tényekre vagy megfigyelésekre támaszkodsz?": "What specific facts or observations will you rely on?", "Mit szeretnél először megérteni a másik fél nézőpontjából?": "What would you first like to understand about the other person's perspective?", "Milyen konkrét megállapodás lenne előrelépés?": "What specific agreement would represent progress?", "Beszélgetési vázlat készítése": "Create conversation outline", "Egy rövid emlékeztető az edzői kommunikációhoz": "A brief reminder about coaching communication", "Először figyelj és kérdezz.": "Listen and ask first.", "Ne feltételezd, hogy tudod, mit él át a sportoló.": "Don't assume you know what the athlete is experiencing.", "A személy helyett a viselkedésről beszélj.": "Talk about behaviour, not the person.", "A „lusta vagy” helyett nevezd meg, mit figyeltél meg.": "Instead of saying “you're lazy”, describe what you observed.", "Legyen konkrét a következő lépés.": "Make the next step specific.", "A „figyelj jobban” helyett fogalmazz meg megfigyelhető cselekvést.": "Instead of “pay more attention”, describe an observable action.", "Adj teret a sportoló válaszának.": "Make room for the athlete's response.", "A párbeszéd nem egyenlő a hosszú edzői monológgal.": "Dialogue is not the same as a long coaching monologue.", "Mentális készenlét": "Mental readiness", "Önbizalom": "Confidence", "Koncentráció": "Concentration", "Motiváció": "Motivation", "Összefoglaló": "Summary", "Ami jól működik": "What's working well", "Ami nehézséget jelent": "What's challenging", "Következő apró lépés": "Next small step", "Edzésfókusz – rövid terv": "Session focus – quick plan", "Fejlesztő visszajelzés – beszélgetési vázlat": "Constructive feedback – conversation outline", "Nehéz beszélgetés – felkészülési vázlat": "Difficult conversation – preparation outline", "Sportoló / csoport": "Athlete / group", "Szakmai cél": "Coaching objective", "Mentális készség": "Mental skill", "Kulcsmondat / jelzés": "Cue word / phrase", "Megfigyelhető viselkedés": "Observable behaviour", "Helyzet": "Situation", "Megfigyelés": "Observation", "Hatás": "Impact", "Kérdés a sportolóhoz": "Question for the athlete", "Következő lépés": "Next step", "Téma": "Topic", "Cél": "Goal", "Tények / megfigyelések": "Facts / observations", "A másik nézőpontja": "The other person's perspective", "Lehetséges megállapodás": "Possible agreement", "Állítsd be a mai fókuszodat": "Set your focus for today", "Feladat címe": "Task title", "Határidő": "Due date", "Kategória": "Category", "Prioritás": "Priority", "Mentés": "Save", "Mégse": "Cancel", "Szerkesztés": "Edit", "Bezárás": "Close", "Értesítések engedélyezése": "Enable notifications", "Összes": "All", "Nincs feladat": "No tasks", "Esemény címe": "Event title", "Időpont": "Time", "Dátum": "Date"}; const storageKey='spt-language'; let lang=localStorage.getItem(storageKey)||'hu'; const originals=new WeakMap();
+ function walk(n){
+  if(n.nodeType===3){let raw=n.nodeValue,k=raw.trim();if(!k)return;if(!originals.has(n))originals.set(n,raw);let src=originals.get(n),key=src.trim(),v=lang==='en'?(translations[key]||key):key;n.nodeValue=src.replace(key,v);}
+  else if(n.nodeType===1){if(n.id==='language-switcher'||['SCRIPT','STYLE'].includes(n.tagName))return;['placeholder','title','aria-label'].forEach(a=>{if(n.hasAttribute(a)){let d='data-hu-'+a;if(!n.hasAttribute(d))n.setAttribute(d,n.getAttribute(a));let s=n.getAttribute(d);n.setAttribute(a,lang==='en'?(translations[s]||s):s);}});n.childNodes.forEach(walk);}
+ }
+ function apply(){document.documentElement.lang=lang;document.body.childNodes.forEach(walk);document.querySelectorAll('#language-switcher button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));}
+ function init(){let box=document.createElement('div');box.id='language-switcher';box.innerHTML='<button type="button" data-lang="hu">HU</button><button type="button" data-lang="en">EN</button>';box.addEventListener('click',e=>{let b=e.target.closest('button[data-lang]');if(!b)return;lang=b.dataset.lang;localStorage.setItem(storageKey,lang);apply();});document.body.appendChild(box);apply();new MutationObserver(rs=>rs.forEach(r=>r.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>

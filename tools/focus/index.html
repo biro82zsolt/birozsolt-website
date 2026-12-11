@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOCUS | Sportolói fókusztervező</title>
+<style>
+:root{
+  --bg:#0d1220;--panel:#151d2e;--panel2:#1b263a;--line:#2b3850;
+  --text:#edf2ff;--muted:#9ba9c2;--accent:#70e0b0;--accent2:#7b91ff;
+  --red:#ff7585;--yellow:#f4c96b;--blue:#8eb8ff;--radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263451 0%,var(--bg) 58%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:24px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{width:min(1120px,100%);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#4a9bd9);display:grid;place-items:center;color:#0c1a20;font-weight:900;font-size:1.15rem}
+h1{font-size:1.5rem;letter-spacing:.13em;margin:0}
+.subtitle{color:var(--muted);font-size:.84rem;margin-top:3px}
+.date-label{color:var(--muted);font-size:.88rem;text-align:right}
+.top-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;margin-bottom:16px}
+.card{background:linear-gradient(145deg,#192438f5,#131b2af5);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 12px 32px #0002}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:750;margin-bottom:10px}
+h2{font-size:1.12rem;margin:0 0 12px}
+h3{font-size:.96rem;margin:0 0 10px}
+.focus-card{background:linear-gradient(125deg,#183c3a,#17283b);border-color:#32675e}
+.focus-card p{color:#c3e6dc;margin:0 0 12px;font-size:.92rem;line-height:1.5}
+.focus-line{font-size:1.18rem;font-weight:750;line-height:1.35;margin-bottom:10px}
+.focus-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #40516d;background:#26344c;color:var(--text);padding:10px 13px;border-radius:10px;font-weight:650;font-size:.88rem}
+.btn:hover{filter:brightness(1.13)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#10251f}
+.btn.subtle{background:transparent}
+.btn.danger{color:#ffb5bf;border-color:#78434d;background:#39242d}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{padding:12px 10px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff0d}
+.metric strong{display:block;font-size:1.55rem}
+.metric span{font-size:.74rem;color:var(--muted)}
+.progress{height:7px;background:#ffffff16;border-radius:20px;overflow:hidden;margin-top:13px}
+.progress>span{display:block;height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .2s}
+.main-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.section-head h2{margin:0}
+.task-form{display:grid;grid-template-columns:1fr 145px 145px;gap:8px;margin-bottom:10px}
+.field{width:100%;min-width:0;background:#0f1726;border:1px solid #34435d;border-radius:10px;color:var(--text);padding:11px 12px;outline:none}
+.field:focus{border-color:var(--accent2);box-shadow:0 0 0 3px #7b91ff20}
+.field::placeholder{color:#71809b}
+.task-extra{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:16px}
+.task-list{display:flex;flex-direction:column;gap:8px}
+.task{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff05}
+.task.done{opacity:.55}
+.task.done .task-name{text-decoration:line-through}
+.check{appearance:none;width:19px;height:19px;border:1.5px solid #70809b;border-radius:6px;margin:2px 0 0;cursor:pointer}
+.check:checked{background:var(--accent);border-color:var(--accent)}
+.check:checked:after{content:"✓";display:block;color:#10251f;font-weight:900;text-align:center;line-height:17px}
+.task-name{font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.task-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tag{font-size:.69rem;padding:4px 7px;border-radius:20px;background:#26344a;color:#c3cee2}
+.tag.p1{background:#512d39;color:#ffb4c0}.tag.p2{background:#4b4027;color:#ffe0a0}.tag.p3{background:#263b53;color:#b8d7ff}
+.tag.sport{background:#20473e;color:#a8f0d2}
+.task-tools{display:flex;gap:5px}
+.icon-btn{border:0;background:transparent;color:var(--muted);padding:4px 6px;border-radius:7px}
+.icon-btn:hover{background:#ffffff12;color:white}
+.empty{padding:24px 12px;text-align:center;color:var(--muted);border:1px dashed #3b4962;border-radius:12px;font-size:.9rem}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filter{border:1px solid #3a4962;background:transparent;color:var(--muted);padding:6px 10px;border-radius:20px;font-size:.78rem}
+.filter.active{background:#263c3a;border-color:#477f6c;color:#baf5dc}
+.meeting{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff12}
+.meeting:last-child{border:0}
+.meeting-date{width:48px;flex:none;text-align:center;border-radius:10px;background:#26344c;padding:7px 3px}
+.meeting-date strong{display:block;font-size:1.1rem}
+.meeting-date span{font-size:.66rem;color:var(--muted);text-transform:uppercase}
+.meeting-info{min-width:0;flex:1}
+.meeting-info strong{display:block;font-size:.88rem}
+.meeting-info small{color:var(--muted)}
+.meeting-actions{display:flex;align-items:center}
+.form-stack{display:grid;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.divider{height:1px;background:#ffffff12;margin:15px 0}
+.boundary-intro{font-size:.86rem;color:var(--muted);line-height:1.5;margin:-3px 0 12px}
+.prompt-box{padding:13px;border-radius:12px;background:#202e45;border:1px solid #3a4b67;margin-top:10px}
+.prompt-box strong{font-size:.88rem}
+.prompt-box p{font-size:.87rem;line-height:1.5;color:#d4deef;margin:7px 0 0}
+.scripts{display:grid;gap:8px;margin-top:10px}
+.script{padding:10px 12px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff12;font-size:.84rem;line-height:1.45}
+.script button{float:right}
+.note{font-size:.75rem;color:var(--muted);line-height:1.45;margin:10px 0 0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#263d39;border:1px solid #4d8e78;color:#d8fff0;padding:10px 15px;border-radius:12px;box-shadow:0 8px 25px #0006;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.toast.show{opacity:1}
+.reminder{font-size:.8rem;color:var(--yellow);margin:8px 0 0;line-height:1.4}
+footer{text-align:center;color:#74839d;font-size:.74rem;margin:18px 0 4px}
+@media(max-width:800px){body{padding:15px}.top-grid,.main-grid{grid-template-columns:1fr}.task-form{grid-template-columns:1fr 1fr}.task-form .wide{grid-column:1/-1}.task-extra{grid-template-columns:1fr 1fr}.task-extra button{grid-column:1/-1}}
+@media(max-width:480px){header{align-items:flex-start}.date-label{font-size:.75rem}.card{padding:15px}.metrics{gap:6px}.metric{padding:10px 7px}.metric strong{font-size:1.3rem}.task-form,.task-extra,.two{grid-template-columns:1fr}.task-form .wide,.task-extra button{grid-column:auto}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+<style id="language-switcher-style">
+#language-switcher{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;gap:4px;padding:5px;background:#101a2acc;border:1px solid #53627a;border-radius:999px;backdrop-filter:blur(12px);box-shadow:0 8px 26px #0005}
+#language-switcher button{border:0;border-radius:999px;padding:7px 12px;background:transparent;color:#c7d2e4;font:700 12px system-ui;cursor:pointer}
+#language-switcher button.active{background:#8be0c1;color:#102019}
+@media print{#language-switcher{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">F</div><div><h1>FOCUS</h1><div class="subtitle">Sportolói fókusztervező</div></div></div>
+  <div class="date-label" id="todayLabel"></div>
+</header>
+
+<section class="top-grid">
+  <div class="card focus-card">
+    <div class="eyebrow">Mai fókusz</div>
+    <div class="focus-line" id="focusText">Válaszd ki a mai legfontosabb feladatodat.</div>
+    <p>A cél nem az, hogy mindent elvégezz. Hanem hogy a számodra fontos dolgok kapjanak helyet.</p>
+    <div class="focus-actions"><button class="btn primary" id="chooseFocus">Mai fókusz beállítása</button><button class="btn subtle" id="clearFocus">Törlés</button></div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">Mai áttekintés</div>
+    <div class="metrics">
+      <div class="metric"><strong id="openCount">0</strong><span>Nyitott feladat</span></div>
+      <div class="metric"><strong id="meetingCount">0</strong><span>Mai esemény</span></div>
+      <div class="metric"><strong id="doneCount">0</strong><span>Elvégzett</span></div>
+    </div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="reminder" id="reminderStatus">Emlékeztetők: a böngészőben, amíg az alkalmazás nyitva van.</div>
+  </div>
+</section>
+
+<section class="main-grid">
+  <div class="card">
+    <div class="section-head"><h2>Feladatok</h2><span class="eyebrow" style="margin:0">Először a fontos</span></div>
+    <form id="taskForm">
+      <div class="task-form">
+        <input class="field wide" id="taskName" maxlength="100" placeholder="Mit kell megcsinálnod?" required>
+        <select class="field" id="taskPriority" aria-label="Prioritás">
+          <option value="p1">P1 · Fontos</option><option value="p2" selected>P2 · Közepes</option><option value="p3">P3 · Ráér</option>
+        </select>
+        <select class="field" id="taskCategory" aria-label="Kategória">
+          <option value="sport">Sport / edzés</option><option value="recovery">Regeneráció</option><option value="study">Tanulás / munka</option><option value="personal">Magánélet</option>
+        </select>
+      </div>
+      <div class="task-extra">
+        <input class="field" id="taskDue" type="datetime-local" aria-label="Határidő">
+        <select class="field" id="taskReminder" aria-label="Emlékeztető">
+          <option value="0">Emlékeztető nélkül</option><option value="5">5 perccel előtte</option><option value="15" selected>15 perccel előtte</option><option value="30">30 perccel előtte</option><option value="60">1 órával előtte</option>
+        </select>
+        <button class="btn primary" type="submit">＋ Feladat hozzáadása</button>
+      </div>
+    </form>
+    <div class="filter-row">
+      <button class="filter active" data-filter="all">Mind</button>
+      <button class="filter" data-filter="open">Nyitott</button>
+      <button class="filter" data-filter="p1">Fontos (P1)</button>
+      <button class="filter" data-filter="done">Elvégzett</button>
+    </div>
+    <div class="task-list" id="taskList"></div>
+    <p class="note">P1: valóban fontos, a céljaidhoz kapcsolódik. P2: fontos, de tervezhető. P3: ráér, delegálható vagy akár el is hagyható.</p>
+  </div>
+
+  <div style="display:grid;gap:16px">
+    <div class="card">
+      <div class="section-head"><h2>Megbeszélések és események</h2></div>
+      <form id="meetingForm" class="form-stack">
+        <input class="field" id="meetingName" placeholder="Esemény / megbeszélés neve" maxlength="90" required>
+        <div class="two"><input class="field" id="meetingDate" type="date" required><input class="field" id="meetingTime" type="time" required></div>
+        <button class="btn" type="submit">＋ Esemény mentése</button>
+      </form>
+      <div class="divider"></div>
+      <div id="meetingList"></div>
+      <p class="note">A rendszer a megadott időpont előtt jelez, ha az oldal nyitva van és az értesítések engedélyezettek.</p>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Határhúzás gyakorló</div>
+      <h2>Mielőtt igent mondasz…</h2>
+      <p class="boundary-intro">Egy kérés nem automatikusan a te feladatod. Állj meg egy pillanatra, és nézd meg, hogyan illeszkedik a céljaidhoz.</p>
+      <div class="form-stack">
+        <textarea class="field" id="requestText" rows="2" placeholder="Mit kértek most tőled? (pl. vállalj el még egy plusz programot)"></textarea>
+        <select class="field" id="requestImpact">
+          <option value="">Mi lehet az ára számodra?</option>
+          <option value="edzés vagy regeneráció rovására menne">Az edzés vagy regeneráció rovására menne</option>
+          <option value="egy fontos feladattól venné el az időt">Egy fontos feladattól venné el az időt</option>
+          <option value="túlterhelne vagy feszültséget okozna">Túlterhelne vagy feszültséget okozna</option>
+          <option value="belefér, nem jár jelentős áldozattal">Belefér, nem jár jelentős áldozattal</option>
+        </select>
+        <select class="field" id="requestWhy">
+          <option value="">Miért mondanál igent?</option>
+          <option value="mert valóban fontos nekem">Mert valóban fontos nekem</option>
+          <option value="mert nem szeretnék csalódást okozni">Mert nem szeretnék csalódást okozni</option>
+          <option value="mert kellemetlen nemet mondani">Mert kellemetlen nemet mondani</option>
+          <option value="mert úgy érzem, kötelességem">Mert úgy érzem, kötelességem</option>
+          <option value="mert átgondolás nélkül rávágnám, hogy igen">Mert átgondolás nélkül rávágnám, hogy igen</option>
+        </select>
+        <button class="btn primary" type="button" id="analyzeRequest">Segíts átgondolni</button>
+      </div>
+      <div id="reframeResult" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<footer>Az adatok ezen az eszközön, ebben a böngészőben tárolódnak. Nem kerülnek szerverre.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const STORE = "focusAthleteApp_v1";
+let data = {tasks:[],meetings:[],focusId:null};
+let filter = "all";
+let notified = new Set();
+try { const saved=JSON.parse(localStorage.getItem(STORE)||"null"); if(saved) data={...data,...saved}; } catch {}
+const today = new Date();
+const dateKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const fmtDate = d => new Intl.DateTimeFormat("hu-HU",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(d);
+$("todayLabel").textContent=fmtDate(today);
+$("meetingDate").value=dateKey(today);
+function save(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch{toast("A böngésző nem tudta menteni az adatokat.");}}
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300);}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function categoryName(c){return ({sport:"Sport / edzés",recovery:"Regeneráció",study:"Tanulás / munka",personal:"Magánélet"})[c]||c;}
+function priorityName(p){return ({p1:"P1 · Fontos",p2:"P2 · Közepes",p3:"P3 · Ráér"})[p]||p;}
+function render(){
+  const tasks=data.tasks;
+  const open=tasks.filter(t=>!t.done),done=tasks.filter(t=>t.done);
+  $("openCount").textContent=open.length;
+  $("doneCount").textContent=done.length;
+  $("meetingCount").textContent=data.meetings.filter(m=>m.date===dateKey(new Date())).length;
+  $("progressBar").style.width=(tasks.length?done.length/tasks.length*100:0)+"%";
+  const focus=tasks.find(t=>t.id===data.focusId&&!t.done);
+  $("focusText").textContent=focus?focus.name:"Válaszd ki a mai legfontosabb feladatodat.";
+  const sorted=[...tasks].sort((a,b)=>(a.done-b.done)||({p1:0,p2:1,p3:2}[a.priority]-{p1:0,p2:1,p3:2}[b.priority])||((a.due||"").localeCompare(b.due||"")));
+  const shown=sorted.filter(t=>filter==="all"||(filter==="open"&&!t.done)||(filter==="done"&&t.done)||(filter==="p1"&&t.priority==="p1"&&!t.done));
+  $("taskList").innerHTML=shown.length?shown.map(t=>{
+    const due=t.due?new Date(t.due):null;
+    const dueText=due&&!isNaN(due)?due.toLocaleString("hu-HU",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"Nincs határidő";
+    return `<article class="task ${t.done?"done":""}">
+      <input class="check" type="checkbox" data-complete="${t.id}" ${t.done?"checked":""} aria-label="Feladat kész">
+      <div><div class="task-name">${escapeHtml(t.name)}</div><div class="task-meta">
+        <span class="tag ${t.priority}">${priorityName(t.priority)}</span><span class="tag ${t.category==="sport"||t.category==="recovery"?"sport":""}">${categoryName(t.category)}</span><span class="tag">${dueText}</span>
+      </div></div>
+      <div class="task-tools">${!t.done?`<button class="icon-btn" data-focus="${t.id}" title="Mai fókusz">◎</button>`:""}<button class="icon-btn" data-delete-task="${t.id}" title="Törlés">×</button></div>
+    </article>`;
+  }).join(""):`<div class="empty">${filter==="done"?"Még nincs elvégzett feladat.":"Üres a lista. Rögzítsd, ami a fejedben van – utána könnyebb priorizálni."}</div>`;
+  const meetings=[...data.meetings].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  $("meetingList").innerHTML=meetings.length?meetings.map(m=>{
+    const d=new Date(m.date+"T12:00:00");
+    return `<div class="meeting"><div class="meeting-date"><strong>${d.getDate()}</strong><span>${d.toLocaleDateString("hu-HU",{month:"short"})}</span></div><div class="meeting-info"><strong>${escapeHtml(m.name)}</strong><small>${d.toLocaleDateString("hu-HU",{weekday:"long"})} · ${escapeHtml(m.time)}</small></div><div class="meeting-actions"><button class="icon-btn" data-delete-meeting="${m.id}" title="Törlés">×</button></div></div>`;
+  }).join(""):`<div class="empty">Még nincs rögzített esemény.</div>`;
+}
+$("taskForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("taskName").value.trim();if(!name)return;
+  data.tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name,priority:$("taskPriority").value,category:$("taskCategory").value,due:$("taskDue").value,reminder:Number($("taskReminder").value),done:false});
+  $("taskName").value="";$("taskDue").value="";save();render();toast("Feladat elmentve.");
+});
+$("meetingForm").addEventListener("submit",e=>{
+  e.preventDefault();const name=$("meetingName").value.trim(),date=$("meetingDate").value,time=$("meetingTime").value;if(!name||!date||!time)return;
+  data.meetings.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name,date,time,reminded:false});
+  $("meetingName").value="";$("meetingTime").value="";save();render();toast("Esemény elmentve.");
+});
+$("taskList").addEventListener("change",e=>{
+  const id=e.target.dataset.complete;if(!id)return;
+  const t=data.tasks.find(x=>x.id===id);if(t){t.done=e.target.checked;if(t.done&&data.focusId===id)data.focusId=null;save();render();}
+});
+$("taskList").addEventListener("click",e=>{
+  const f=e.target.dataset.focus,del=e.target.dataset.deleteTask;
+  if(f){data.focusId=f;save();render();toast("Ez lett a mai fókuszod.");}
+  if(del){data.tasks=data.tasks.filter(t=>t.id!==del);if(data.focusId===del)data.focusId=null;save();render();}
+});
+$("meetingList").addEventListener("click",e=>{
+  const id=e.target.dataset.deleteMeeting;if(id){data.meetings=data.meetings.filter(m=>m.id!==id);save();render();}
+});
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
+  filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));render();
+}));
+$("chooseFocus").addEventListener("click",()=>{
+  const candidates=data.tasks.filter(t=>!t.done);
+  if(!candidates.length){toast("Előbb adj hozzá egy nyitott feladatot.");return;}
+  const suggested=[...candidates].sort((a,b)=>({p1:0,p2:1,p3:2}[a.priority]-{p1:0,p2:1,p3:2}[b.priority]))[0];
+  const choice=prompt("Írd be a mai fókuszfeladat pontos nevét:\n\n"+candidates.map((t,i)=>`${i+1}. ${t.name} (${priorityName(t.priority)})`).join("\n"),suggested.name);
+  if(choice===null)return;
+  const selected=candidates.find(t=>t.name.toLowerCase()===choice.trim().toLowerCase());
+  if(selected){data.focusId=selected.id;save();render();toast("Mai fókusz beállítva.");}
+  else toast("Nem találtam ilyen nevű feladatot. Próbáld a pontos címmel.");
+});
+$("clearFocus").addEventListener("click",()=>{data.focusId=null;save();render();});
+$("analyzeRequest").addEventListener("click",()=>{
+  const request=$("requestText").value.trim(),impact=$("requestImpact").value,why=$("requestWhy").value;
+  if(!request||!impact||!why){toast("Írd le a kérést, és válaszd ki a két szempontot.");return;}
+  const cost=impact!=="belefér, nem jár jelentős áldozattal";
+  let title,body,scripts;
+  if(!cost&&why==="mert valóban fontos nekem"){
+    title="Ez akár tudatos igen is lehet.";
+    body="A leírásod alapján a kérés beleférhet az aktuális terhelésedbe, és személyesen is fontos neked. Ellenőrizd, hogy valóban van-e rá időd és energiád – ha igen, vállalhatod szabad döntésből.";
+    scripts=["„Igen, ezt most szívesen vállalom. Egyeztessük a részleteket.”","„Igen, belefér. A pontos időpontot még nézzük meg.”"];
+  }else if(cost){
+    title="Állj meg: ennek most ára lenne.";
+    body="A kérés "+impact+", miközben azért mondanál igent, mert "+why+". Ez önmagában nem jelenti azt, hogy rossz ember lennél, ha nemet mondasz. A saját céljaid és a regenerációd védelme felelős döntés.";
+    scripts=["„Köszönöm, hogy gondoltál rám. Most ezt nem tudom vállalni, mert más fontos feladatra kell koncentrálnom.”","„Most nem fér bele. Meg tudjuk nézni egy későbbi időpontban?”","„Átgondolom, és később visszajelzek. Most nem szeretnék azonnal igent mondani.”"];
+  }else{
+    title="Ne automatikusan dönts – válassz tudatosan.";
+    body="A kérés jelenleg nem tűnik jelentős áldozatnak, de az igened oka is számít. Kérdezd meg magadtól: ha nem kellene senkinek megfelelnem, akkor is ezt választanám?";
+    scripts=["„Köszönöm, átgondolom, és hamarosan visszajelzek.”","„Most ezt vállalom, de más plusz feladatot már nem tudok mellé tenni.”","„Szívesen segítek ebben a keretek tisztázása után.”"];
+  }
+  $("reframeResult").innerHTML=`<div class="prompt-box"><strong>${title}</strong><p>${body}</p></div><div class="eyebrow" style="margin-top:14px">Lehetséges válaszok</div><div class="scripts">${scripts.map((s,i)=>`<div class="script">${escapeHtml(s)} <button class="icon-btn" data-copy="${i}" title="Másolás">⧉</button></div>`).join("")}</div><p class="note">Gondolatébresztő, nem automatikus döntés. A végső választás a tiéd.</p>`;
+  $("reframeResult").dataset.scripts=JSON.stringify(scripts);
+});
+$("reframeResult").addEventListener("click",e=>{
+  const i=e.target.dataset.copy;if(i===undefined)return;
+  const scripts=JSON.parse($("reframeResult").dataset.scripts||"[]"),txt=scripts[Number(i)];
+  if(txt&&navigator.clipboard?.writeText)navigator.clipboard.writeText(txt).then(()=>toast("Válasz másolva.")).catch(()=>toast("A másolás nem sikerült."));
+  else if(txt)toast(txt);
+});
+async function askNotificationPermission(){
+  if(!("Notification" in window)){ $("reminderStatus").textContent="Ez a böngésző nem támogatja az értesítéseket.";return;}
+  if(Notification.permission==="default"){
+    try{await Notification.requestPermission();}catch{}
+  }
+  $("reminderStatus").textContent=Notification.permission==="granted"?"Emlékeztetők aktívak, amíg az oldal nyitva van.":"Emlékeztetők: engedélyezés nélkül csak az alkalmazásban láthatók.";
+}
+function checkReminders(){
+  if(!("Notification" in window)||Notification.permission!=="granted")return;
+  const now=Date.now();
+  data.tasks.forEach(t=>{
+    if(!t.due||!t.reminder||t.done)return;
+    const due=new Date(t.due).getTime(),trigger=due-t.reminder*60000;
+    const key="task-"+t.id;
+    if(now>=trigger&&now<=due+60000&&!notified.has(key)){
+      new Notification("FOCUS – közelgő feladat",{body:t.name+" · Határidő: "+new Date(t.due).toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit"})});
+      notified.add(key);
+    }
+  });
+  data.meetings.forEach(m=>{
+    const due=new Date(m.date+"T"+m.time).getTime(),key="meeting-"+m.id;
+    if(now>=due-15*60000&&now<=due+60000&&!notified.has(key)){
+      new Notification("FOCUS – közelgő esemény",{body:m.name+" · "+m.time});
+      notified.add(key);
+    }
+  });
+}
+document.addEventListener("click",e=>{if(e.target.matches("#taskForm button,#meetingForm button"))askNotificationPermission();});
+setInterval(checkReminders,20000);
+render();
+})();
+</script>
+
+<script id="bilingual-language-switcher">
+(function(){
+ const translations={"Eszközök": "Tools", "Kinek szól?": "Who it's for", "A szakmai háttér": "About", "FOCUS megnyitása": "Open FOCUS", "Digitális sportpszichológiai eszköztár": "Digital Sport Psychology Toolkit", "A mentális felkészülés": "Mental preparation", "a teljesítmény része.": "is part of performance.", "Gyakorlati digitális eszközök sportolóknak és edzőknek. A fókusz, a tudatos felkészülés és a mentális készségek fejlesztésének támogatására.": "Practical digital tools for athletes and coaches, supporting focus, purposeful preparation and the development of mental skills.", "Eszközök felfedezése": "Explore the tools", "FOCUS kipróbálása": "Try FOCUS", "6 elérhető eszköz · Önállóan használható alkalmazások · Szakmai szemlélet": "6 available tools · Standalone applications · Professional approach", "Prioritás és figyelem": "Priorities and focus", "Mentális felkészülés": "Mental preparation", "Regeneráció": "Recovery", "Edzői eszközök": "Coaching tools", "Digitális eszköztár": "Digital toolkit", "Válaszd ki, amire most szükséged van.": "Choose what you need right now.", "Hat önálló, azonnal használható eszköz sportolóknak és edzőknek. Válaszd ki azt, amelyik most a leginkább támogatja a munkádat.": "Six standalone tools for athletes and coaches. Choose the one that best supports your work right now.", "Feladatok priorizálása, napi fókusz, emlékeztetők és tudatos határhúzás.": "Prioritise tasks, set your daily focus, use reminders and practise setting boundaries.", "● Elérhető": "● Available", "Kétperces vezetett gyakorlat a figyelem visszaterelésére és a mentális újraindításhoz.": "A two-minute guided exercise to refocus and reset mentally.", "Verseny előtti felkészülés, verseny közbeni visszazökkenés és utólagos reflexió.": "Pre-competition preparation, in-event refocusing and post-event reflection.", "Energia, frissesség, hangulat, koncentráció és alvás önellenőrzése; személyes regenerációs ötletek.": "A check-in on energy, freshness, mood, concentration and sleep, with personal recovery ideas.", "Önreflexió a motivációról, önbizalomról, koncentrációról és mentális készenlétről.": "Self-reflection on motivation, confidence, concentration and mental readiness.", "Edzésfókusz-tervező, fejlesztő visszajelzés és felkészülés nehéz beszélgetésekre.": "A session focus planner, constructive feedback and preparation for difficult conversations.", "Két nézőpont, közös cél": "Two perspectives, one shared goal", "Sportolóknak és edzőknek.": "For athletes and coaches.", "Sportolóknak": "For athletes", "Eszközök a tudatosabb felkészüléshez, a figyelem irányításához, a célok követéséhez és a mindennapi kihívások kezeléséhez.": "Tools for purposeful preparation, directing attention, tracking goals and managing everyday challenges.", "Edzőknek": "For coaches", "Gyakorlati támogatás a kommunikációhoz, a sportolók mentális készségeinek fejlesztéséhez és a teljesítménykörnyezet alakításához.": "Practical support for communication, developing athletes’ mental skills and shaping the performance environment.", "Szakmai háttér": "Professional background", "Sportpszichológia a gyakorlatban.": "Sport psychology in practice.", "Az eszköztár célja, hogy a sportpszichológiai szemlélet a mindennapi sportolói és edzői munkában is használható, gyakorlati formát kapjon. A digitális eszközök a tudatos munkát támogatják, nem helyettesítik a személyes szakmai segítséget.": "This toolkit makes sport psychology practical and applicable in everyday work with athletes and coaches. Digital tools support purposeful practice; they do not replace individual professional support.", "· Sportolóknak és edzőknek": "· For athletes and coaches", "← Eszköztár": "← Toolkit", "← Összes eszköz": "← All tools", "SPORT PSYCHOLOGY TOOLS": "SPORT PSYCHOLOGY TOOLS", "BÍRÓ ZSOLT": "ZSOLT BÍRÓ", "Sportolói fókusztervező": "Athlete Focus Planner", "Mai fókusz": "Today's focus", "Válaszd ki a mai legfontosabb feladatodat.": "Choose your most important task for today.", "A cél nem az, hogy mindent elvégezz. Hanem hogy a számodra fontos dolgok kapjanak helyet.": "The goal is not to do everything. It is to make room for what matters to you.", "Mai fókusz beállítása": "Set today's focus", "Törlés": "Clear", "Mai áttekintés": "Today's overview", "Nyitott feladat": "Open tasks", "Mai esemény": "Today's events", "Elvégzett": "Completed", "Emlékeztetők: a böngészőben, amíg az alkalmazás nyitva van.": "Reminders work in this browser while the app is open.", "Feladatok": "Tasks", "Először a fontos": "Important things first", "P1 · Fontos": "P1 · High priority", "P2 · Közepes": "P2 · Medium priority", "P3 · Ráér": "P3 · Can wait", "Sport / edzés": "Sport / training", "Tanulás / munka": "Study / work", "Magánélet": "Personal", "Emlékeztető nélkül": "No reminder", "5 perccel előtte": "5 minutes before", "15 perccel előtte": "15 minutes before", "30 perccel előtte": "30 minutes before", "1 órával előtte": "1 hour before", "＋ Feladat hozzáadása": "＋ Add task", "Mind": "All", "Nyitott": "Open", "Fontos (P1)": "High priority (P1)", "P1: valóban fontos, a céljaidhoz kapcsolódik. P2: fontos, de tervezhető. P3: ráér, delegálható vagy akár el is hagyható.": "P1: genuinely important and connected to your goals. P2: important, but can be scheduled. P3: can wait, be delegated or dropped.", "Megbeszélések és események": "Meetings and events", "＋ Esemény mentése": "＋ Save event", "A rendszer a megadott időpont előtt jelez, ha az oldal nyitva van és az értesítések engedélyezettek.": "The app will notify you before the scheduled time if the page is open and notifications are enabled.", "Határhúzás gyakorló": "Boundary-setting practice", "Mielőtt igent mondasz…": "Before you say yes…", "Egy kérés nem automatikusan a te feladatod. Állj meg egy pillanatra, és nézd meg, hogyan illeszkedik a céljaidhoz.": "A request is not automatically your responsibility. Pause and consider how it fits with your goals.", "Mi lehet az ára számodra?": "What might it cost you?", "Az edzés vagy regeneráció rovására menne": "It would take time away from training or recovery", "Egy fontos feladattól venné el az időt": "It would take time away from an important task", "Túlterhelne vagy feszültséget okozna": "It would overload you or create stress", "Belefér, nem jár jelentős áldozattal": "It fits without a significant trade-off", "Miért mondanál igent?": "Why would you say yes?", "Mert valóban fontos nekem": "Because it genuinely matters to me", "Mert nem szeretnék csalódást okozni": "Because I don't want to disappoint anyone", "Mert kellemetlen nemet mondani": "Because saying no feels uncomfortable", "Mert úgy érzem, kötelességem": "Because I feel obliged", "Mert átgondolás nélkül rávágnám, hogy igen": "Because I would say yes without thinking", "Segíts átgondolni": "Help me think it through", "Az adatok ezen az eszközön, ebben a böngészőben tárolódnak. Nem kerülnek szerverre.": "Your data is stored locally in this browser. It is not sent to a server.", "MENTAL SKILLS · 01": "MENTAL SKILLS · 01", "Egy rövid megálló, amikor szétesik a figyelmed, túl sok minden jár a fejedben, vagy nehéz visszatérni a következő feladathoz. Nem kell mindent megoldanod – elég kiválasztani a következő lépést.": "A short pause for moments when your attention drifts, your mind feels overloaded or it is hard to return to the next task. You don't have to solve everything—just choose the next step.", "A reset négy lépése": "The four steps of a reset", "Haladj végig a folyamaton a saját tempódban. A gyakorlat nem vizsga, nincs jó vagy rossz teljesítmény.": "Move through the process at your own pace. This is not a test; there is no right or wrong performance.", "Állj meg": "Pause", "Vedd észre, hogy elkalandoztál vagy túlterheltnek érzed magad. Ne minősítsd magad emiatt.": "Notice that your mind has wandered or that you feel overloaded. Don't judge yourself for it.", "Rendezd a figyelmed": "Regain your focus", "Helyezkedj el kényelmesen. Figyeld meg a légzésed természetes ritmusát, anélkül hogy erőltetnéd.": "Get comfortable. Notice the natural rhythm of your breathing without forcing it.", "Válaszd ki, mi számít most": "Choose what matters now", "Mi az az egy dolog, amire a következő néhány percben érdemes figyelned?": "What is the one thing worth focusing on for the next few minutes?", "Térj vissza": "Return to the task", "Fogalmazz meg egy konkrét, végrehajtható következő lépést, és kezdd el.": "Identify one concrete, actionable next step and begin.", "Mi vonta el most a figyelmed?": "What distracted you just now?", "Mi lesz a következő konkrét lépésed?": "What is your next concrete step?", "A beírt válaszokat a gyakorlat nem továbbítja sehova, és nem menti el automatikusan.": "Your answers are not transmitted or saved automatically.", "Vezetett gyakorlat": "Guided exercise", "Készen állsz?": "Are you ready?", "2 perces reset": "2-minute reset", "Adj magadnak két percet.": "Give yourself two minutes.", "Helyezkedj el kényelmesen. Ha készen állsz, indítsd el a gyakorlatot.": "Get comfortable. Start the exercise when you're ready.", "Indítás": "Start", "Szünet": "Pause", "Újrakezdés": "Start again", "Most válaszd ki a következő lépést.": "Now choose your next step.", "Nem kell tökéletesen koncentrálnod. Térj vissza ahhoz, amit most fontosnak választottál.": "You don't need perfect concentration. Return to what you chose as important right now.", "MENTAL SKILLS · 02": "MENTAL SKILLS · 02", "Alakíts ki saját, megismételhető verseny előtti rutint. A cél nem az, hogy mindenáron nyugodt legyél, hanem hogy felismerd, mire van szükséged, és a figyelmedet a befolyásolható dolgokra irányítsd.": "Build your own repeatable pre-competition routine. The goal is not to force yourself to feel calm, but to recognise what you need and direct your attention to what you can control.", "Verseny előtti felkészülés": "Pre-competition preparation", "Válaszd ki a helyzetet, és gondold végig a saját rutinodat. A válaszaid ebben a böngészőlapban maradnak, nem mentődnek el automatikusan.": "Choose a situation and think through your own routine. Your answers stay in this browser tab and are not saved automatically.", "Rajt előtt": "Before the start", "Verseny közben": "During competition", "Cél után": "After the finish", "Mi a mai feladatod? (folyamatcél)": "What is your task today? (process goal)", "Mire van közvetlen ráhatásod?": "What is directly within your control?", "Mi az a gondolat vagy érzés, ami most leginkább foglalkoztat?": "What thought or feeling is on your mind most right now?", "Hogyan szeretnél hozzáállni ehhez?": "How would you like to approach this?", "Kíváncsian és nyitottan": "With curiosity and openness", "Bátran, a kihívást vállalva": "Bravely, embracing the challenge", "Türelmesen, a saját ritmusomban": "Patiently, at my own pace", "A következő feladatra figyelve": "Focusing on the next task", "Összeállítom a rajt előtti fókuszomat": "Build my pre-start focus plan", "Mi történt, ami kizökkentett?": "What happened that disrupted your focus?", "Mi segítene visszatérni a feladathoz?": "What would help you return to the task?", "Válassz egy kapaszkodót": "Choose an anchor", "Vissza a légzéshez és a testérzetekhez": "Return to your breathing and body sensations", "A következő technikai feladatra figyelek": "Focus on the next technical task", "A saját tempómat és ritmusomat keresem": "Find my own pace and rhythm", "Rövid, bátorító kulcsszót használok": "Use a short, encouraging cue word", "Kommunikálok az edzőmmel / csapattársammal": "Communicate with my coach / teammate", "Mi legyen a rövid kulcsszavad?": "What will your short cue word be?", "Saját visszatérési terv": "My refocusing plan", "Mi működött jól?": "What worked well?", "Mit tanultál a mai teljesítményedből?": "What did you learn from today's performance?", "Mi az az egy dolog, amit legközelebb kipróbálsz?": "What is one thing you'll try next time?", "Önreflexió összegzése": "Reflection summary", "Saját versenyrutin": "My competition routine", "Rövid rutin, stabil kapaszkodó.": "A short routine, a reliable anchor.", "A rutin akkor hasznos, ha egyszerű, személyes és ismételhető. Nem kell minden elemet használnod – válaszd ki azt, ami neked működik.": "A routine is useful when it is simple, personal and repeatable. You don't need every element—choose what works for you.", "1. Testi felkészülés": "1. Physical preparation", "Bemelegítés, felszerelés ellenőrzése, testérzetek megfigyelése.": "Warm-up, equipment check and awareness of body sensations.", "2. Figyelmi fókusz": "2. Attentional focus", "Egy-két folyamatcél megfogalmazása. Mi az, amit ma kontrollálni tudsz?": "Set one or two process goals. What can you control today?", "3. Mentális kulcsszó": "3. Mental cue", "Rövid, személyes szó vagy mondat, ami segít visszatérni a feladathoz.": "A short, personal word or phrase that helps you return to the task.", "4. Rajt előtti döntés": "4. Pre-start decision", "Elfogadod, hogy izgalom vagy bizonytalanság is jelen lehet. A következő feladatra irányítod a figyelmed.": "Accept that excitement or uncertainty may be present. Direct your attention to the next task.", "Emlékeztető": "Reminder", "A cél nem a tökéletes állapot elérése. A cél az, hogy a jelen lévő érzéseiddel együtt is képes legyél a következő hasznos cselekvésre.": "The goal is not to achieve a perfect state. It is to take the next useful action, even with the feelings that are present.", "MENTAL SKILLS · 03": "MENTAL SKILLS · 03", "A regeneráció nem a feladatok közötti üresjárat, hanem a felkészülés része. Állj meg, figyeld meg a terhelésedet, és tervezz egy reális következő lépést a feltöltődéshez.": "Recovery is not downtime between tasks; it is part of preparation. Pause, notice your load and plan a realistic next step towards recharging.", "Mai állapotfelmérés": "Today's check-in", "Jelöld, hogyan érzed magad most. Nincs jó vagy rossz válasz – az a cél, hogy észrevedd a saját jelzéseidet.": "Rate how you feel right now. There are no right or wrong answers—the aim is to notice your own signals.", "Milyen volt a mai terhelésed?": "How demanding was today?", "Válassz…": "Choose…", "Alacsony": "Low", "Közepes": "Moderate", "Magas": "High", "Nagyon magas": "Very high", "Mi foglalkoztat most leginkább?": "What's on your mind most right now?", "Mire lenne most leginkább szükséged?": "What do you need most right now?", "Válassz egy következő lépést…": "Choose a next step…", "Nyugodt, pihentető alvás": "Calm, restorative sleep", "Könnyű átmozgatás vagy séta": "Light movement or a walk", "Tudatos étkezés és folyadékpótlás": "Mindful nutrition and hydration", "Digitális szünet, kevesebb inger": "A digital break and fewer stimuli", "Beszélgetés valakivel": "A conversation with someone", "Edzés helyett pihenőnap": "A rest day instead of training", "Rövid, nyugodt egyedüllét": "A short period of quiet time alone", "Összegzem az állapotomat": "Review my current state", "Regenerációs terv": "Recovery plan", "Mi fér bele ma?": "What feels realistic today?", "Válassz egy-két apró, megvalósítható lépést. A túl ambiciózus regenerációs terv könnyen újabb elvárássá válhat.": "Choose one or two small, achievable steps. An overly ambitious recovery plan can become another demand.", "Lefekvés előtt időt hagyok a lecsendesedésre.": "I'll make time to wind down before bed.", "Figyelek az étkezésre és folyadékpótlásra.": "I'll pay attention to nutrition and hydration.", "Beiktatok egy rövid, könnyű sétát vagy átmozgatást.": "I'll take a short, easy walk or do some light mobility.", "Tartok egy kis szünetet a képernyőktől.": "I'll take a short break from screens.", "Jelzem az edzőmnek, hogyan érzem magam.": "I'll let my coach know how I'm feeling.", "Átgondolom, szükségem van-e pihenőre.": "I'll consider whether I need a rest day.", "Kiválasztott regenerációs lépés": "Selected recovery step", "Terv másolása": "Copy plan", "Egy fontos emlékeztető": "An important reminder", "A pihenés nem jutalom, amit csak akkor érdemelsz ki, ha mindent elvégeztél. A regeneráció a hosszú távú sportolói fejlődés része.": "Rest is not a reward you earn only after completing everything. Recovery is part of long-term athletic development.", "ÖNISMERET · REFLEXIÓ": "SELF-AWARENESS · REFLECTION", "Rövid mentális önellenőrzés sportolóknak. Nézd meg, hogyan éled meg most a motivációdat, önbizalmadat, koncentrációdat és mentális készenlétedet. Nincs jó vagy rossz válasz – a cél a tudatosítás.": "A brief mental check-in for athletes. Explore how you currently experience your motivation, confidence, concentration and mental readiness. There are no right or wrong answers—the goal is awareness.", "1. Hogyan vagy most?": "1. How are you right now?", "Jelöld, mennyire igazak rád az állítások az elmúlt néhány edzés vagy verseny alapján.": "Rate how true each statement has been for you over your last few training sessions or competitions.", "1 – egyáltalán nem": "1 – not at all", "5 – teljesen igaz": "5 – completely true", "2. Saját megfigyelések": "2. Your own observations", "A számok mellett a saját történeted a legfontosabb.": "Your own experience matters more than the numbers.", "Mi az, ami most mentálisan jól működik nálam?": "What is working well for me mentally right now?", "Mi jelent most nehézséget?": "What is challenging for me right now?", "Mi az az egy apró dolog, amin a következő héten dolgozni szeretnék?": "What is one small thing I want to work on next week?", "Értékelés megtekintése": "View results", "A TE PILLANATNYI MENTÁLIS TÉRKÉPED": "YOUR CURRENT MENTAL MAP", "Eredmények és visszajelzés": "Results and feedback", "A területi átlagok önreflexiós támpontok, nem minősítések.": "Domain averages are prompts for reflection, not judgements.", "Összefoglaló másolása": "Copy summary", "Nyomtatás / PDF": "Print / PDF", "EDZŐI GYAKORLAT · KOMMUNIKÁCIÓ": "COACHING PRACTICE · COMMUNICATION", "Rövid, gyakorlatias segédletek edzőknek. Támogatják a foglalkozások mentális fókuszának kijelölését, a sportolói visszajelzést és a nehezebb helyzetekre való felkészülést.": "Practical, concise tools for coaches. They support mental focus in sessions, feedback to athletes and preparation for challenging situations.", "Edzésfókusz": "Session focus", "Visszajelzés": "Feedback", "Nehéz beszélgetés": "Difficult conversation", "1. Edzés mentális fókusza": "1. Mental focus for a training session", "Tervezz meg egy rövid, tudatos mentális fókuszt a következő foglalkozásra.": "Plan a short, intentional mental focus for your next session.", "Sportoló / csoport megnevezése (opcionális)": "Athlete / group (optional)", "Mi az edzés elsődleges szakmai célja?": "What is the primary coaching objective for the session?", "Melyik mentális készség kapjon hangsúlyt?": "Which mental skill should be emphasised?", "Figyelem és fókusz": "Attention and focus", "Hibakezelés és újrakezdés": "Managing mistakes and resetting", "Kommunikáció és együttműködés": "Communication and teamwork", "Bátorság és kezdeményezés": "Courage and initiative", "Önbizalom és döntés": "Confidence and decision-making", "Érzelemszabályozás": "Emotional regulation", "Mi legyen az egyszerű kulcsmondat vagy jelzés?": "What simple cue word or phrase will you use?", "Miből látod majd, hogy megjelent a kívánt viselkedés?": "What will show you that the desired behaviour is happening?", "Edzésfókusz összeállítása": "Create session focus", "Mezők törlése": "Clear fields", "2. Fejlesztő visszajelzés": "2. Constructive feedback", "A konkrét viselkedésre építő visszajelzés segít, hogy a sportoló értse, mit érdemes megtartania vagy változtatnia.": "Feedback based on specific behaviour helps athletes understand what to keep doing and what to change.", "Milyen helyzetben történt?": "What was the situation?", "Mit láttál vagy hallottál konkrétan? (értékelés helyett megfigyelés)": "What exactly did you see or hear? (describe, don't judge)", "Mi volt ennek a hatása?": "What was the impact?", "Milyen kérdéssel vonod be a sportolót?": "What question will you ask to involve the athlete?", "Mi legyen a következő gyakorlati lépés?": "What is the next practical step?", "Visszajelzés megfogalmazása": "Build feedback", "3. Felkészülés egy nehéz beszélgetésre": "3. Preparing for a difficult conversation", "Segít tisztázni a célt, a tényeket és a következő lépést – anélkül, hogy a beszélgetés hibáztatásba fordulna.": "Clarify the goal, the facts and the next step without letting the conversation turn into blame.", "Mi a beszélgetés témája?": "What is the topic of the conversation?", "Mi a beszélgetés legfontosabb célja?": "What is the main goal of the conversation?", "Milyen konkrét tényekre vagy megfigyelésekre támaszkodsz?": "What specific facts or observations will you rely on?", "Mit szeretnél először megérteni a másik fél nézőpontjából?": "What would you first like to understand about the other person's perspective?", "Milyen konkrét megállapodás lenne előrelépés?": "What specific agreement would represent progress?", "Beszélgetési vázlat készítése": "Create conversation outline", "Egy rövid emlékeztető az edzői kommunikációhoz": "A brief reminder about coaching communication", "Először figyelj és kérdezz.": "Listen and ask first.", "Ne feltételezd, hogy tudod, mit él át a sportoló.": "Don't assume you know what the athlete is experiencing.", "A személy helyett a viselkedésről beszélj.": "Talk about behaviour, not the person.", "A „lusta vagy” helyett nevezd meg, mit figyeltél meg.": "Instead of saying “you're lazy”, describe what you observed.", "Legyen konkrét a következő lépés.": "Make the next step specific.", "A „figyelj jobban” helyett fogalmazz meg megfigyelhető cselekvést.": "Instead of “pay more attention”, describe an observable action.", "Adj teret a sportoló válaszának.": "Make room for the athlete's response.", "A párbeszéd nem egyenlő a hosszú edzői monológgal.": "Dialogue is not the same as a long coaching monologue.", "Mentális készenlét": "Mental readiness", "Önbizalom": "Confidence", "Koncentráció": "Concentration", "Motiváció": "Motivation", "Összefoglaló": "Summary", "Ami jól működik": "What's working well", "Ami nehézséget jelent": "What's challenging", "Következő apró lépés": "Next small step", "Edzésfókusz – rövid terv": "Session focus – quick plan", "Fejlesztő visszajelzés – beszélgetési vázlat": "Constructive feedback – conversation outline", "Nehéz beszélgetés – felkészülési vázlat": "Difficult conversation – preparation outline", "Sportoló / csoport": "Athlete / group", "Szakmai cél": "Coaching objective", "Mentális készség": "Mental skill", "Kulcsmondat / jelzés": "Cue word / phrase", "Megfigyelhető viselkedés": "Observable behaviour", "Helyzet": "Situation", "Megfigyelés": "Observation", "Hatás": "Impact", "Kérdés a sportolóhoz": "Question for the athlete", "Következő lépés": "Next step", "Téma": "Topic", "Cél": "Goal", "Tények / megfigyelések": "Facts / observations", "A másik nézőpontja": "The other person's perspective", "Lehetséges megállapodás": "Possible agreement", "Állítsd be a mai fókuszodat": "Set your focus for today", "Feladat címe": "Task title", "Határidő": "Due date", "Kategória": "Category", "Prioritás": "Priority", "Mentés": "Save", "Mégse": "Cancel", "Szerkesztés": "Edit", "Bezárás": "Close", "Értesítések engedélyezése": "Enable notifications", "Összes": "All", "Nincs feladat": "No tasks", "Esemény címe": "Event title", "Időpont": "Time", "Dátum": "Date"}; const storageKey='spt-language'; let lang=localStorage.getItem(storageKey)||'hu'; const originals=new WeakMap();
+ function walk(n){
+  if(n.nodeType===3){let raw=n.nodeValue,k=raw.trim();if(!k)return;if(!originals.has(n))originals.set(n,raw);let src=originals.get(n),key=src.trim(),v=lang==='en'?(translations[key]||key):key;n.nodeValue=src.replace(key,v);}
+  else if(n.nodeType===1){if(n.id==='language-switcher'||['SCRIPT','STYLE'].includes(n.tagName))return;['placeholder','title','aria-label'].forEach(a=>{if(n.hasAttribute(a)){let d='data-hu-'+a;if(!n.hasAttribute(d))n.setAttribute(d,n.getAttribute(a));let s=n.getAttribute(d);n.setAttribute(a,lang==='en'?(translations[s]||s):s);}});n.childNodes.forEach(walk);}
+ }
+ function apply(){document.documentElement.lang=lang;document.body.childNodes.forEach(walk);document.querySelectorAll('#language-switcher button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));}
+ function init(){let box=document.createElement('div');box.id='language-switcher';box.innerHTML='<button type="button" data-lang="hu">HU</button><button type="button" data-lang="en">EN</button>';box.addEventListener('click',e=>{let b=e.target.closest('button[data-lang]');if(!b)return;lang=b.dataset.lang;localStorage.setItem(storageKey,lang);apply();});document.body.appendChild(box);apply();new MutationObserver(rs=>rs.forEach(r=>r.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+</body>
+</html>
