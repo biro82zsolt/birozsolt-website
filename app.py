@@ -20,7 +20,7 @@ def egyeni():
 def individual():
     return render_template("individual/index.html")
 
-@app.route("/trening")
+@app.route("/trening/")
 def trening():
     return render_template("trening/index.html")
 
