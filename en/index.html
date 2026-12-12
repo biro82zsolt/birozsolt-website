@@ -42,6 +42,199 @@
   </div>
 </section>
 
+    <!-- SPORT PSYCHOLOGY TOOLS BANNER -->
+<section class="spt-banner" id="sptBanner">
+  <div class="spt-banner-content">
+    <div class="spt-banner-label">
+      <span class="spt-dot"></span>
+      <span id="sptLabel">ÚJ DIGITÁLIS ESZKÖZTÁR</span>
+    </div>
+
+    <h2 id="sptTitle">
+      A mentális felkészülés
+      <span>a teljesítmény része.</span>
+    </h2>
+
+    <p id="sptDescription">
+      6 gyakorlati digitális eszköz sportolóknak és edzőknek.
+      Fókusz, mentális felkészülés, regeneráció és önismeret – egy helyen.
+    </p>
+
+    <a href="/tools/" class="spt-banner-button" id="sptButton">
+      Eszköztár megnyitása <span>→</span>
+    </a>
+  </div>
+
+  <button class="spt-banner-close"
+          id="sptBannerClose"
+          aria-label="Banner bezárása">
+    ×
+  </button>
+
+  <div class="spt-banner-decoration">SP</div>
+</section>
+
+<style>
+.spt-banner {
+  position: relative;
+  overflow: hidden;
+  margin: 30px auto;
+  padding: 38px 42px;
+  max-width: 1200px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #13263a, #1d3850);
+  border: 1px solid rgba(104,221,184,.35);
+  color: #f3f6ff;
+}
+
+.spt-banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.spt-banner-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #75e2bd;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.spt-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #75e2bd;
+}
+
+.spt-banner h2 {
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.15;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+
+.spt-banner h2 span {
+  color: #75e2bd;
+}
+
+.spt-banner p {
+  color: #bdcadd;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.spt-banner-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 23px;
+  border-radius: 12px;
+  background: #70dfb9;
+  color: #102b2b !important;
+  text-decoration: none !important;
+  font-weight: 800;
+  transition: .2s ease;
+}
+
+.spt-banner-button:hover {
+  background: #8aebcb;
+  transform: translateY(-2px);
+}
+
+.spt-banner-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 3;
+  background: transparent;
+  border: 0;
+  color: #bdcadd;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.spt-banner-decoration {
+  position: absolute;
+  right: 45px;
+  bottom: -65px;
+  font-size: 210px;
+  font-weight: 900;
+  color: rgba(112,223,185,.07);
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .spt-banner {
+    margin: 20px 12px;
+    padding: 28px 22px;
+  }
+
+  .spt-banner-decoration {
+    right: 5px;
+    font-size: 130px;
+  }
+}
+</style>
+
+<script>
+(function () {
+  const banner = document.getElementById("sptBanner");
+  if (!banner) return;
+
+  // Language detection
+  const pageLang = (
+    document.documentElement.lang ||
+    (window.location.pathname.startsWith("/en") ? "en" : "hu")
+  ).toLowerCase();
+
+  const isEnglish = pageLang.startsWith("en");
+
+  // Translations
+  const translations = {
+    hu: {
+      label: "ÚJ DIGITÁLIS ESZKÖZTÁR",
+      title: 'A mentális felkészülés <span>a teljesítmény része.</span>',
+      description: "6 gyakorlati digitális eszköz sportolóknak és edzőknek. Fókusz, mentális felkészülés, regeneráció és önismeret – egy helyen.",
+      button: 'Eszköztár megnyitása <span>→</span>',
+      close: "Banner bezárása"
+    },
+    en: {
+      label: "NEW DIGITAL TOOLKIT",
+      title: 'Mental preparation <span>is part of performance.</span>',
+      description: "6 practical digital tools for athletes and coaches. Focus, mental preparation, recovery and self-awareness – all in one place.",
+      button: 'Explore the toolkit <span>→</span>',
+      close: "Close banner"
+    }
+  };
+
+  const t = translations[isEnglish ? "en" : "hu"];
+
+  document.getElementById("sptLabel").textContent = t.label;
+  document.getElementById("sptTitle").innerHTML = t.title;
+  document.getElementById("sptDescription").textContent = t.description;
+  document.getElementById("sptButton").innerHTML = t.button;
+  document.getElementById("sptBannerClose").setAttribute("aria-label", t.close);
+
+  // Remember dismissal
+  const storageKey = "spt-banner-dismissed";
+
+  if (localStorage.getItem(storageKey) === "true") {
+    banner.style.display = "none";
+  }
+
+  document.getElementById("sptBannerClose").addEventListener("click", function () {
+    banner.style.display = "none";
+    localStorage.setItem(storageKey, "true");
+  });
+})();
+</script>
+
   <!-- About Section -->
   <section class="section">
     <div class="container">
